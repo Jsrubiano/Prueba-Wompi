@@ -1,0 +1,41 @@
+[project]
+name = "price-range"
+version = "1.0.0"
+description = "Clasificador del rango de precio de inmuebles (entrenamiento e inferencia batch)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "joblib>=1.4",
+    "numpy>=2.0",
+    "pandas>=2.2,<3",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.6,<1.8",
+]
+
+[dependency-groups]
+dev = [
+    "contextily>=1.7.1",
+    "jupyterlab>=4.2",
+    "matplotlib>=3.9",
+    "nbconvert>=7.16",
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "shap>=0.54.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/price_range"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

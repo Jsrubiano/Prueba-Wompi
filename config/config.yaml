@@ -1,0 +1,53 @@
+# Lo que cambia el comportamiento del modelo se ajusta aquí, sin tocar el código.
+
+paths:
+  train_data: data/challenge_train.csv
+  model: models/model.joblib
+  metrics: models/metrics.json
+
+data:
+  id_column: uid
+  target_column: priceRange
+  # Orden de menor a mayor precio: el modelo y las métricas dependen de él.
+  labels: ["0-250000", "250000-350000", "350000-450000", "450000-650000", "650000+"]
+
+features:
+  # Se puede quitar cualquiera, salvo latitude y longitude: con ellas se calculan la
+  # distancia al centro y el precio de los vecinos.
+  numeric:
+    - latitude
+    - longitude
+    - garageSpaces
+    - yearBuilt
+    - numOfPatioAndPorchFeatures
+    - lotSizeSqFt
+    - avgSchoolRating
+    - MedianStudentsPerTeacher
+    - numOfBathrooms
+    - numOfBedrooms
+  boolean: [hasSpa]
+  home_type: homeType
+  # Tipos de inmueble con menos casos que este mínimo se agrupan en una sola categoría.
+  home_type_min_count: 50
+  text: description
+  # Rango plausible del área construida extraída del texto (pies cuadrados).
+  living_area_range: [500, 15000]
+  # Centro de Austin (Capitolio de Texas).
+  city_center: {latitude: 30.2747, longitude: -97.7404}
+  # Límites para corregir lotes: fuera de ellos, el tamaño pasa a dato faltante.
+  cleaning: {max_lot_acres: 30, min_house_lot_sqft: 200}
+  # Vecinos usados para estimar el nivel de precio de la zona.
+  neighborhood: {n_neighbors: 25, n_splits: 5}
+
+# Elegidos por validación cruzada (sección 4 del notebook).
+model:
+  learning_rate: 0.03
+  max_iter: 200
+  max_leaf_nodes: 31
+  min_samples_leaf: 60
+  l2_regularization: 0.0
+  max_features: 0.2
+
+training:
+  test_size: 0.2
+  random_state: 42
