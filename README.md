@@ -122,7 +122,7 @@ Durante el desarrollo de esta solución utilicé herramientas de IA generativa c
 - Claude (Anthropic)
 
 **Tipo de uso**
-Se utilizaron para explorar alternativas metodológicas, generar el código y las pruebas automatizadas, ejecutar los experimentos, revisar componentes de la solución y redactar el notebook, la documentación técnica y el diagrama.
+Se utilizaron para explorar alternativas metodológicas, generar código y las pruebas automatizadas, ejecutar los experimentos, revisar componentes de la solución, mejorar la documentación técnica y el diagrama.
 
 **Flujo de trabajo**
 
